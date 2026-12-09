@@ -13,5 +13,14 @@ resource "aws_kendra_query_suggestions_block_list" "kendra_query_suggestions_blo
     bucket = each.value.source_s3_path.bucket
     key    = each.value.source_s3_path.key
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
